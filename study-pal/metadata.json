@@ -1,0 +1,6 @@
+{
+  "name": "Study Pal",
+  "description": "Smart AI study companion with interactive flashcards, practice quizzes, step-by-step math & code tutor, and active recall tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

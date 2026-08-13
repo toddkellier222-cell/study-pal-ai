@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+@theme {
+  --color-natural-bg: #0F110F;
+  --color-natural-card: #161916;
+  --color-natural-subcard: #232823;
+  --color-natural-border: #2D322D;
+  --color-natural-sage: #8BA888;
+  --color-natural-sand: #C0A080;
+  --color-natural-text: #E8EAE8;
+  --color-natural-muted: #A8AAA8;
+
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: #0F110F;
+  color: #E8EAE8;
+  margin: 0;
+  font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-family: var(--font-serif);
+}
+
+html.light body {
+  background-color: #F4F6F4;
+  color: #161916;
+}
+
+/* Custom Liquid Color Flow & Gentle Bounce Animations */
+@keyframes liquidFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gentleBounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-liquid-flow {
+  background-size: 200% 200%;
+  animation: liquidFlow 4s ease infinite;
+}
+
+.animate-bounce-slow {
+  animation: gentleBounce 2.5s ease-in-out infinite;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar, .custom-scrollbar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+::-webkit-scrollbar-track, .custom-scrollbar::-webkit-scrollbar-track {
+  background: #0F110F;
+}
+html.light ::-webkit-scrollbar-track, html.light .custom-scrollbar::-webkit-scrollbar-track {
+  background: #F4F6F4;
+}
+::-webkit-scrollbar-thumb, .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #2D322D;
+  border-radius: 9999px;
+}
+html.light ::-webkit-scrollbar-thumb, html.light .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #C4CEC4;
+}
+
+/* ==========================================================================
+   LIGHT MODE OVERRIDES FOR CARDS, BOXES, INPUTS, AND TEXT
+   ========================================================================== */
+
+/* Main Page & Outer Container Backgrounds */
+.light .bg-\[\#0F110F\],
+html.light .bg-\[\#0F110F\] {
+  background-color: #F4F6F4 !important;
+}
+
+/* Form Controls (inputs, textareas, selects) in Light Mode */
+.light input.bg-\[\#0F110F\],
+.light textarea.bg-\[\#0F110F\],
+.light select.bg-\[\#0F110F\],
+html.light input.bg-\[\#0F110F\],
+html.light textarea.bg-\[\#0F110F\],
+html.light select.bg-\[\#0F110F\],
+.light input.bg-\[\#161916\],
+.light select.bg-\[\#161916\],
+html.light input.bg-\[\#161916\],
+html.light select.bg-\[\#161916\] {
+  background-color: #FFFFFF !important;
+  color: #161916 !important;
+  border-color: #D2DCD2 !important;
+}
+
+.light input::placeholder,
+.light textarea::placeholder,
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #828A82 !important;
+}
+
+/* Main Cards & Panels in Light Mode */
+.light .bg-\[\#161916\],
+html.light .bg-\[\#161916\],
+.light .bg-\[\#161916\]\/95,
+html.light .bg-\[\#161916\]\/95 {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* Subcards, Pills, Badges & Secondary Panels in Light Mode */
+.light .bg-\[\#232823\],
+html.light .bg-\[\#232823\] {
+  background-color: #EBF0EB !important;
+}
+
+.light .bg-\[\#1C201C\],
+.light .bg-\[\#1C241C\],
+html.light .bg-\[\#1C201C\],
+html.light .bg-\[\#1C241C\] {
+  background-color: #E2ECE2 !important;
+}
+
+.light .bg-\[\#1A221A\],
+html.light .bg-\[\#1A221A\] {
+  background-color: #E8F0E8 !important;
+}
+
+.light .bg-\[\#1C281C\],
+html.light .bg-\[\#1C281C\] {
+  background-color: #E2EFE2 !important;
+}
+
+.light .bg-\[\#222622\],
+html.light .bg-\[\#222622\] {
+  background-color: #E6ECE6 !important;
+}
+
+.light .bg-\[\#38332D\],
+html.light .bg-\[\#38332D\] {
+  background-color: #F8F2E8 !important;
+}
+
+.light .bg-\[\#382D2D\],
+html.light .bg-\[\#382D2D\] {
+  background-color: #FDF2EE !important;
+}
+
+.light .bg-\[\#2D382D\],
+html.light .bg-\[\#2D382D\] {
+  background-color: #DCE8DC !important;
+}
+
+.light .bg-\[\#2D1A1A\],
+html.light .bg-\[\#2D1A1A\] {
+  background-color: #FCEAEA !important;
+}
+
+/* Modal Backdrops keep dark translucent overlay */
+.light .bg-black\/60,
+.light .bg-black\/50,
+.light .bg-black\/40,
+html.light .bg-black\/60,
+html.light .bg-black\/50,
+html.light .bg-black\/40 {
+  background-color: rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Borders in Light Mode */
+.light .border-\[\#2D322D\],
+html.light .border-\[\#2D322D\] {
+  border-color: #D2DCD2 !important;
+}
+
+.light .border-\[\#3E4A3E\],
+html.light .border-\[\#3E4A3E\] {
+  border-color: #B4C6B4 !important;
+}
+
+.light .border-\[\#38332D\],
+html.light .border-\[\#38332D\] {
+  border-color: #E8DACB !important;
+}
+
+.light .border-\[\#5A3838\],
+html.light .border-\[\#5A3838\] {
+  border-color: #F2C4BC !important;
+}
+
+.light .border-\[\#5C4A3A\],
+html.light .border-\[\#5C4A3A\] {
+  border-color: #DEC8B6 !important;
+}
+
+.light .border-\[\#3E5C3E\],
+html.light .border-\[\#3E5C3E\] {
+  border-color: #82A482 !important;
+}
+
+/* Text Colors in Light Mode */
+.light .text-\[\#E8EAE8\],
+html.light .text-\[\#E8EAE8\] {
+  color: #161916 !important;
+}
+
+.light .text-\[\#A8AAA8\],
+html.light .text-\[\#A8AAA8\] {
+  color: #4E564E !important;
+}
+
+.light .text-\[\#5C605C\],
+html.light .text-\[\#5C605C\] {
+  color: #788278 !important;
+}
+
+.light .text-\[\#8BA888\],
+html.light .text-\[\#8BA888\] {
+  color: #325830 !important; /* Deeper sage green for high contrast on light cards */
+}
+
+.light .text-\[\#C0A080\],
+html.light .text-\[\#C0A080\] {
+  color: #855828 !important; /* Deeper warm amber for contrast */
+}
+
+.light .text-\[\#E07A5F\],
+html.light .text-\[\#E07A5F\] {
+  color: #B83A1B !important;
+}
+
+.light .text-\[\#A8E8A8\],
+html.light .text-\[\#A8E8A8\] {
+  color: #1B4A1B !important;
+}
+
+.light .text-\[\#E8A8A8\],
+html.light .text-\[\#E8A8A8\] {
+  color: #9C2A2A !important;
+}
+
+/* Primary Action Buttons in Light Mode */
+.light button.bg-\[\#8BA888\],
+.light .bg-\[\#8BA888\] button,
+html.light button.bg-\[\#8BA888\],
+html.light .bg-\[\#8BA888\] {
+  background-color: #4A6E47 !important;
+  color: #FFFFFF !important;
+}
+
+.light .bg-\[\#8BA888\] .text-\[\#0F110F\],
+.light .bg-\[\#8BA888\] .fill-\[\#0F110F\],
+html.light .bg-\[\#8BA888\] .text-\[\#0F110F\],
+html.light .bg-\[\#8BA888\] .fill-\[\#0F110F\] {
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+}
+
+.light button.bg-\[\#C0A080\],
+html.light button.bg-\[\#C0A080\] {
+  background-color: #987146 !important;
+  color: #FFFFFF !important;
+}
+
+/* Gradients in Light Mode */
+.light .from-\[\#2D382D\],
+html.light .from-\[\#2D382D\] {
+  --tw-gradient-from: #D8E6D8 var(--tw-gradient-from-position) !important;
+}
+
+.light .via-\[\#161916\],
+html.light .via-\[\#161916\] {
+  --tw-gradient-via: #FFFFFF var(--tw-gradient-via-position) !important;
+}
+
+.light .to-\[\#161916\],
+html.light .to-\[\#161916\] {
+  --tw-gradient-to: #FFFFFF var(--tw-gradient-to-position) !important;
+}
+
+.light .to-\[\#1C201C\],
+html.light .to-\[\#1C201C\] {
+  --tw-gradient-to: #E0EBE0 var(--tw-gradient-to-position) !important;
+}
+
+.light .to-\[\#1A221A\],
+html.light .to-\[\#1A221A\] {
+  --tw-gradient-to: #E4ECE4 var(--tw-gradient-to-position) !important;
+}
+
+

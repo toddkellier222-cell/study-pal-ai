@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profiles",
+      "description": "User account details and settings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "preferredLanguage": { "type": "string" },
+        "theme": { "type": "string" },
+        "joinedDate": { "type": "string" },
+        "provider": { "type": "string" },
+        "targetExamTitle": { "type": "string" },
+        "targetExamDate": { "type": "string" }
+      },
+      "required": ["id", "name", "email"]
+    },
+    "decks": {
+      "title": "Study Decks",
+      "description": "User created or saved flashcard decks with Row-Level Security",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "topic": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "lastStudiedAt": { "type": "string" },
+        "flashcardCount": { "type": "number" },
+        "quizCount": { "type": "number" },
+        "masteryProgress": { "type": "number" }
+      },
+      "required": ["id", "userId", "title"]
+    },
+    "userStats": {
+      "title": "User Study Stats",
+      "description": "User stats and gamification progress",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "totalCardsMastered": { "type": "number" },
+        "totalQuizzesTaken": { "type": "number" },
+        "xp": { "type": "number" },
+        "level": { "type": "number" }
+      },
+      "required": ["userId"]
+    },
+    "coachSessions": {
+      "title": "Coaching Sessions",
+      "description": "AI Study Coach sessions and personalized plans",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "topic": { "type": "string" },
+        "coachingMessage": { "type": "string" }
+      },
+      "required": ["id", "userId"]
+    }
+  }
+}

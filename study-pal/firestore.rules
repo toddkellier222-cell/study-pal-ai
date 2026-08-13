@@ -1,0 +1,58 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for Row-Level Security (RLS)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isResourceOwner() {
+      return isAuthenticated() && (
+        resource == null || resource.data.userId == request.auth.uid
+      );
+    }
+
+    function isCreatingSelfResource() {
+      return isAuthenticated() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Default deny all access unless explicitly allowed below
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Row-Level Security for User Profiles (/users/{userId})
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Row-Level Security for User Stats (/userStats/{userId})
+    match /userStats/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Row-Level Security for Decks (/decks/{deckId})
+    match /decks/{deckId} {
+      allow read, update, delete: if isResourceOwner();
+      allow create: if isCreatingSelfResource();
+
+      // RLS for nested subcollections under a deck (e.g., /decks/{deckId}/cards/{cardId})
+      match /{subcollection=**} {
+        allow read, write: if isAuthenticated() && 
+          get(/databases/$(database)/documents/decks/$(deckId)).data.userId == request.auth.uid;
+      }
+    }
+
+    // Row-Level Security for Coaching Sessions (/coachSessions/{sessionId})
+    match /coachSessions/{sessionId} {
+      allow read, update, delete: if isResourceOwner();
+      allow create: if isCreatingSelfResource();
+    }
+  }
+}
